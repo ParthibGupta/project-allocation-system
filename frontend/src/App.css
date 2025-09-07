@@ -1,0 +1,219 @@
+/* Custom app styles that can't be easily replaced with Tailwind */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Main container custom styles - can be removed once Tailwind is fully integrated */
+.App {
+  min-height: 100vh;
+}
+
+/* These classes will be replaced with Tailwind classes in components */
+.auth-page {
+  @apply flex items-center justify-center p-5;
+}
+
+.dashboard-page {
+  @apply p-0;
+}
+
+.section-header {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid;
+}
+
+.section-header.project {
+  border-bottom-color: #dc3545;
+}
+
+.section-header.requirements {
+  border-bottom-color: #17a2b8;
+}
+
+.section-header.academic {
+  border-bottom-color: #28a745;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  color: #000000;
+  transition: border-color 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #db4b2f;
+  box-shadow: 0 0 0 3px rgba(219, 75, 47, 0.1);
+}
+
+.form-control::placeholder {
+  color: #999999;
+}
+
+label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+small {
+  display: block;
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.info-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.skill-item.selected {
+  background-color: rgba(219, 75, 47, 0.2);
+  border-color: #db4b2f;
+  color: #db4b2f;
+}
+
+.skill-item input[type="checkbox"] {
+  margin: 0;
+  accent-color: #db4b2f;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #db4b2f;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #c03d2a;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Form-specific overrides for white backgrounds */
+.container.fade-in .card,
+.container.fade-in .form-container {
+  background-color: #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.container.fade-in label,
+.container.fade-in .card label,
+.container.fade-in .form-container label {
+  color: #000000 !important;
+}
+
+.container.fade-in .info-box,
+.container.fade-in .card .info-box,
+.container.fade-in .form-container .info-box {
+  background-color: #f8f9fa !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+}
+
+.container.fade-in .skill-item,
+.container.fade-in .card .skill-item,
+.container.fade-in .form-container .skill-item {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+}
+
+.container.fade-in .skill-item:hover,
+.container.fade-in .card .skill-item:hover,
+.container.fade-in .form-container .skill-item:hover {
+  background-color: #f8f9fa !important;
+  border-color: #db4b2f !important;
+}
+
+.container.fade-in .skill-item.selected,
+.container.fade-in .card .skill-item.selected,
+.container.fade-in .form-container .skill-item.selected {
+  background-color: rgba(219, 75, 47, 0.1) !important;
+  border-color: #db4b2f !important;
+  color: #db4b2f !important;
+}
